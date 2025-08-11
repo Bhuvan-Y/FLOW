@@ -1,0 +1,220 @@
+/* Base Styles */
+:root {
+    --primary-gradient: linear-gradient(to right, #fff, #e2e8f0);
+}
+
+body {
+    background: linear-gradient(to bottom, #000000, #111827);
+    min-height: 100vh;
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+    width: 6px;
+}
+
+::-webkit-scrollbar-track {
+    background: #000000;
+}
+
+::-webkit-scrollbar-thumb {
+    background: rgba(255, 255, 255, 0.2);
+    border-radius: 3px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: rgba(255, 255, 255, 0.3);
+}
+
+/* Smooth Scroll */
+html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 5rem;
+}
+
+/* Button Hover Effects */
+button {
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+button:hover {
+    transform: translateY(-2px);
+}
+
+button:active {
+    transform: translateY(0);
+}
+
+/* Gradient Text Animation */
+.text-gradient {
+    background-size: 200% auto;
+    animation: gradient 8s linear infinite;
+    background-clip: text;
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+@keyframes gradient {
+    0% {
+        background-position: 0% 50%;
+    }
+    50% {
+        background-position: 100% 50%;
+    }
+    100% {
+        background-position: 0% 50%;
+    }
+}
+
+/* Fade In Animation */
+.fade-in {
+    animation: fadeIn 1s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Glass Effect */
+.glass {
+    background: rgba(255, 255, 255, 0.05);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.37);
+}
+
+/* Mobile Optimizations */
+@media (max-width: 768px) {
+    .glass {
+        backdrop-filter: blur(10px);
+        -webkit-backdrop-filter: blur(10px);
+    }
+
+    button {
+        transition: all 0.2s ease;
+    }
+
+    button:hover {
+        transform: none;
+    }
+
+    button:active {
+        transform: scale(0.98);
+    }
+
+    /* Prevent horizontal scroll on mobile */
+    body {
+        overflow-x: hidden;
+    }
+
+    /* Ensure mobile viewport */
+    html {
+        -webkit-text-size-adjust: 100%;
+        -ms-text-size-adjust: 100%;
+    }
+}
+
+/* Responsive Dashboard Layout */
+@media (max-width: 1023px) {
+    /* Mobile sidebar overlay */
+    .mobile-sidebar-overlay {
+        position: fixed;
+        top: 0;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        background: rgba(0, 0, 0, 0.5);
+        backdrop-filter: blur(4px);
+        z-index: 40;
+    }
+
+    /* Ensure proper touch targets on mobile */
+    button, a {
+        min-height: 44px;
+        min-width: 44px;
+    }
+}
+
+/* Tablet optimizations */
+@media (min-width: 768px) and (max-width: 1023px) {
+    /* Adjust spacing for tablet */
+    .dashboard-content {
+        padding: 1rem;
+    }
+}
+
+/* Feature Card Hover Effect */
+.feature-card {
+    transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.feature-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.4);
+}
+
+/* Icon Animation */
+.icon-container {
+    transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.feature-card:hover .icon-container {
+    transform: scale(1.1) rotate(5deg);
+}
+
+/* Kanban Drag and Drop Styles */
+.drop-zone {
+    transition: all 0.2s ease-in-out;
+    min-height: 100px;
+}
+
+.drop-zone.drag-over {
+    background-color: rgba(255, 255, 255, 0.05);
+    border: 2px dashed rgba(99, 102, 241, 0.5);
+    border-radius: 0.75rem;
+}
+
+.task-card {
+    transition: all 0.2s ease-in-out;
+    user-select: none;
+}
+
+.task-card.dragging {
+    transform: rotate(5deg) scale(0.95);
+    opacity: 0.8;
+    z-index: 1000;
+}
+
+.task-card:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+}
+
+/* Empty drop zone styling */
+.empty-drop-zone {
+    transition: all 0.2s ease-in-out;
+    border: 2px dashed transparent;
+    border-radius: 0.75rem;
+}
+
+.empty-drop-zone.drag-over {
+    border-color: rgba(99, 102, 241, 0.5);
+    background-color: rgba(99, 102, 241, 0.05);
+}
+
+/* Drag cursor */
+.task-card[draggable="true"] {
+    cursor: grab;
+}
+
+.task-card[draggable="true"]:active {
+    cursor: grabbing;
+} 

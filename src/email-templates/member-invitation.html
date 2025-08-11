@@ -1,0 +1,321 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>.Flow Team Invitation</title>
+    <link href="https://fonts.googleapis.com/css2?family=Major+Mono+Display&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Major+Mono+Display&display=swap" rel="stylesheet">
+    <style>
+        /* Reset and Base Styles */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            line-height: 1.6;
+            background-color: #f4f4f5;
+            -webkit-font-smoothing: antialiased;
+            padding: 20px;
+        }
+
+        /* Container Styles */
+        .email-wrapper {
+            max-width: 600px;
+            margin: 0 auto;
+            background: linear-gradient(145deg, #ffffff, #f8f8f8);
+            border-radius: 24px;
+            overflow: hidden;
+            box-shadow: 0 4px 24px rgba(0, 0, 0, 0.08);
+        }
+
+        /* Header Section */
+        .header {
+            background: linear-gradient(135deg, #000000, #1a1a1a);
+            padding: 40px 20px;
+            text-align: center;
+            position: relative;
+        }
+
+        .logo {
+            font-family: 'Major Mono Display';
+            font-size: 42px;
+            color: #ffffff;
+            margin-bottom: 16px;
+            letter-spacing: -1px;
+            background: linear-gradient(135deg, #ffffff 0%, #a8a8a8 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            display: inline-block;
+        }
+
+        .header-subtitle {
+            color: rgba(255, 255, 255, 0.9);
+            font-size: 16px;
+            font-weight: 500;
+        }
+
+        /* Content Section */
+        .content {
+            padding: 40px 32px;
+            background: #ffffff;
+        }
+
+        .invitation-box {
+            background: linear-gradient(145deg, #f8f8f8, #ffffff);
+            border: 1px solid #eaeaea;
+            border-radius: 16px;
+            padding: 32px;
+            margin: 24px 0;
+            text-align: center;
+            box-shadow: 0 2px 12px rgba(0, 0, 0, 0.04);
+        }
+
+        .join-button {
+            font-family: 'Inter', sans-serif;
+            font-size: 16px;
+            font-weight: 600;
+            color: #ffffff;
+            background: linear-gradient(135deg, #000000, #1a1a1a);
+            padding: 16px 32px;
+            border-radius: 12px;
+            text-decoration: none;
+            display: inline-block;
+            margin: 16px 0;
+            transition: all 0.3s ease;
+            border: none;
+            cursor: pointer;
+        }
+
+        .join-button:hover {
+            background: linear-gradient(135deg, #1a1a1a, #333333);
+            transform: translateY(-2px);
+            box-shadow: 0 4px 16px rgba(0, 0, 0, 0.2);
+        }
+
+        .message {
+            color: #374151;
+            font-size: 16px;
+            line-height: 1.6;
+            margin-bottom: 24px;
+        }
+
+        .admin-info {
+            background: rgba(0, 0, 0, 0.02);
+            border-radius: 12px;
+            padding: 16px 24px;
+            margin-top: 24px;
+            text-align: left;
+        }
+
+        .admin-info-title {
+            color: #374151;
+            font-size: 14px;
+            font-weight: 600;
+            margin-bottom: 8px;
+        }
+
+        .admin-info-text {
+            color: #6b7280;
+            font-size: 14px;
+        }
+
+        /* Footer Section */
+        .footer {
+            background: #f8f8f8;
+            padding: 24px;
+            text-align: center;
+            border-top: 1px solid #eaeaea;
+        }
+
+        .footer-text {
+            color: #6b7280;
+            font-size: 14px;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 600px) {
+            body {
+                padding: 12px;
+            }
+
+            .email-wrapper {
+                border-radius: 16px;
+            }
+
+            .header {
+                padding: 32px 16px;
+            }
+
+            .content {
+                padding: 32px 20px;
+            }
+
+            .invitation-box {
+                padding: 24px 16px;
+            }
+
+            .join-button {
+                font-size: 14px;
+                padding: 14px 24px;
+            }
+        }
+
+        /* Modern Accent Elements */
+        .accent-line {
+            height: 4px;
+            background: linear-gradient(90deg, #000000, transparent);
+            opacity: 0.1;
+            margin: 24px 0;
+        }
+
+        .team-badge {
+            display: inline-flex;
+            align-items: center;
+            padding: 8px 16px;
+            background: rgba(0, 0, 0, 0.02);
+            border-radius: 20px;
+            margin-top: 16px;
+        }
+
+        .team-badge svg {
+            width: 16px;
+            height: 16px;
+            margin-right: 8px;
+        }
+
+        .team-badge span {
+            color: #374151;
+            font-size: 14px;
+            font-weight: 500;
+        }
+
+        .features-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 16px;
+            margin: 24px 0;
+        }
+
+        .feature-item {
+            text-align: center;
+            padding: 16px;
+            background: rgba(0, 0, 0, 0.01);
+            border-radius: 8px;
+        }
+
+        .feature-icon {
+            font-size: 24px;
+            margin-bottom: 8px;
+        }
+
+        .feature-title {
+            color: #374151;
+            font-size: 14px;
+            font-weight: 600;
+            margin-bottom: 4px;
+        }
+
+        .feature-desc {
+            color: #6b7280;
+            font-size: 12px;
+        }
+
+        @media (max-width: 600px) {
+            .features-grid {
+                grid-template-columns: 1fr;
+                gap: 12px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="email-wrapper">
+        <!-- Header -->
+        <div class="header">
+            <div class="logo">.Flow</div>
+            <div class="header-subtitle">Team Invitation</div>
+        </div>
+
+        <!-- Main Content -->
+        <div class="content">
+            <div class="message">
+                Hello,<br>
+                <strong>{{admin_email}}</strong> has invited you to join their .Flow team as a collaborator.
+            </div>
+
+            <div class="invitation-box">
+                <div style="color: #374151; font-size: 18px; font-weight: 600; margin-bottom: 16px;">
+                    Welcome to the Team!
+                </div>
+                <div style="color: #6b7280; font-size: 14px; margin-bottom: 20px;">
+                    Click below to accept your invitation and get started
+                </div>
+                <a href="{{invitation_link}}" class="join-button">Accept Invitation</a>
+                <div style="color: #6b7280; font-size: 12px; margin-top: 12px;">
+                    Invitation for: <strong>{{to_email}}</strong>
+                </div>
+            </div>
+
+            <div class="admin-info">
+                <div class="admin-info-title">Invitation Details</div>
+                <div class="admin-info-text">
+                    • <strong>Invited by:</strong> {{admin_email}}<br>
+                    • <strong>Your email:</strong> {{to_email}}<br>
+                    • <strong>Role:</strong> Team Member
+                </div>
+            </div>
+
+            <div class="accent-line"></div>
+
+            <div style="color: #374151; font-size: 15px; font-weight: 600; margin-bottom: 16px; text-align: center;">
+                What you can do with .Flow
+            </div>
+
+            <div class="features-grid">
+                <div class="feature-item">
+                    <div class="feature-icon">📋</div>
+                    <div class="feature-title">Task Management</div>
+                    <div class="feature-desc">Create and track tasks</div>
+                </div>
+                <div class="feature-item">
+                    <div class="feature-icon">👥</div>
+                    <div class="feature-title">Team Collaboration</div>
+                    <div class="feature-desc">Work together seamlessly</div>
+                </div>
+                <div class="feature-item">
+                    <div class="feature-icon">📊</div>
+                    <div class="feature-title">Project Tracking</div>
+                    <div class="feature-desc">Monitor progress</div>
+                </div>
+                <div class="feature-item">
+                    <div class="feature-icon">📅</div>
+                    <div class="feature-title">Calendar</div>
+                    <div class="feature-desc">Schedule your work</div>
+                </div>
+            </div>
+
+            <div style="text-align: center; margin-top: 24px;">
+                <div class="team-badge">
+                    <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" 
+                              d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0zM7 10a2 2 0 11-4 0 2 2 0 014 0z">
+                        </path>
+                    </svg>
+                    <span>Join the Team</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Footer -->
+        <div class="footer">
+            <div class="footer-text">
+                © 2024 .Flow. All rights reserved.
+            </div>
+        </div>
+    </div>
+</body>
+</html>
