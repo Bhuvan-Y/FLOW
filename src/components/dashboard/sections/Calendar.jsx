@@ -498,6 +498,24 @@ const Calendar = () => {
         setShowExtractedEvents(false);
     };
 
+    // Check Gemini API key status
+    const checkGeminiAPIKey = async () => {
+        try {
+            console.log('Checking Gemini API key status...');
+            const apiKey = await geminiService.getUserGeminiKey();
+            if (apiKey) {
+                toast.show('✅ Gemini API key is configured and ready to use!', 'success');
+                console.log('API key found and ready');
+            } else {
+                toast.show('❌ No Gemini API key found. Please add your API key in profile settings.', 'error');
+                console.log('No API key found');
+            }
+        } catch (error) {
+            console.error('Error checking API key:', error);
+            toast.show('Error checking API key status', 'error');
+        }
+    };
+
     const closeAIEventModal = () => {
         setShowAIModal(false);
         setAiProcessing(false);
